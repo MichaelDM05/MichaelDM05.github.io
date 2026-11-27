@@ -5,7 +5,10 @@
 
 document.addEventListener('DOMContentLoaded', () => {
     const box = document.getElementById('pobMapa');
-    if (!box || !window.d3 || !window.topojson || !window.TOPO_DIST || !window.POB_DIST) return;
+    // Si la sección está oculta (atributo hidden) el contenedor mide 0 px y el
+    // dibujo deja todas las coordenadas en NaN: no se inicializa.
+    if (!box || box.closest('[hidden]')) return;
+    if (!window.d3 || !window.topojson || !window.TOPO_DIST || !window.POB_DIST) return;
 
     const TOPO = window.TOPO_DIST;
     const DATA = window.POB_DIST;
