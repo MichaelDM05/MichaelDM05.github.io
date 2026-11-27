@@ -2232,6 +2232,13 @@ body { padding-top: 0; font-feature-settings: normal; }
 }
 .stat-item-label { font-size: 1rem; color: var(--ink-2); }
 
+/* Inicio: tres cifras en una fila pareja; una columna en móvil. */
+.stats-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.stats-grid--3 .stat-item:last-child:nth-child(odd) { grid-column: auto; }
+@media (max-width: 640px) {
+    .stats-grid--3 { grid-template-columns: 1fr; }
+}
+
 .split-card { margin-top: 20px; padding: 28px 32px; background: var(--surface); border-radius: var(--radius); display: flex; flex-direction: column; gap: 16px; }
 .split-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px; }
 .split-head strong { font-family: var(--font-display); font-size: 1.375rem; font-weight: 700; letter-spacing: -0.01em; }
